@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aurelly's site</title>
+    <link href="frankenstein.css" rel="stylesheet" type="text/css" media="all">
+    <link href="98.css" rel="stylesheet" type="text/css" media="all">
+    
+    <script src="https://kit.fontawesome.com/f936906ae0.js" crossorigin="anonymous"></script>
+    <script>
+    function openCity(evt, cityName) {
+    // Declare all variables
+    var i, tabcontent, tablinks;
+
+    // Get all elements with class="tabcontent" and hide them
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+      tabcontent[i].style.display = "none";
+    }
+
+    // Get all elements with class="tablinks" and remove the class "active"
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+      tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+
+    // Show the current tab, and add an "active" class to the button that opened the tab
+    document.getElementById(cityName).style.display = "block";
+    evt.currentTarget.className += " active";
+    }
+    
+    
+    </script>
+    <script type="text/javascript">
+// <![CDATA[
+var speed=40; // lower number for faster
+var flakes=33; // number of flakes falling at a time
+var untidy=8; // how often do you want the flakes tidied up (high number is less often)
+var sizes=36; // maximum size of flakes in pixels
+var colour='#FFB6C1'; // colour of the snowflakes
+ 
+/****************************\
+*Winter Snow Flakes Effect #3*
+*  (c)2013 mf2fm web-design  *
+*  http://www.mf2fm.com/rv   *
+* DO NOT EDIT BELOW THIS BOX *
+\****************************/
+ 
+var boddie;
+var dx=new Array();
+var xp=new Array();
+var yp=new Array();
+var am=new Array();
+var dy=new Array();
+var le=new Array();
+var fs=new Array();
+var flaky=new Array();
+var swide=480;
+var shigh=320;
+var sleft=0;
+var starty=0;
+var offset=0;
+var tidying=0;
+var deeex=0;
+var has_focus=true;
+var snowflakes=new Array(9825, 9825, 9825, 9825, 9825, 9825, 9825);
+var ie_version=(navigator.appVersion.indexOf("MSIE")!=-1)?parseFloat(navigator.appVersion.split("MSIE")[1]):false;
+var plow=document.createElement("img");
+plow.src='data:image/png;base64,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'+
+'SuQmCC';
+ 
+function addLoadEvent(funky) {
+  var oldonload=window.onload;
+  if (typeof(oldonload)!='function') window.onload=funky;
+  else window.onload=function() {
+    if (oldonload) oldonload();
+    funky();
+  }
+}
+ 
+addLoadEvent(december_21);
+ 
+function december_21() { if (document.getElementById) {
+  var i;
+  if (ie_version) {
+    document.onfocusin=function(){has_focus=true;};
+    document.onfocusout=function(){has_focus=false;sleft=0;};
+  } 
+  else {
+    window.onfocus=function(){has_focus=true;};
+    window.onblur=function(){has_focus=false;sleft=0;};
+  }
+  window.onscroll=set_scroll;
+  window.onresize=set_width;
+  document.onmousemove=mouse;
+  boddie=document.createElement("div");
+  boddie.style.position="fixed";
+  boddie.style.bottom="0px";
+  boddie.style.left="0px";
+  boddie.style.width="100%";
+  boddie.style.overflow="hidden";
+  boddie.style.backgroundColor="transparent";
+  boddie.style.pointerEvents="none";
+  boddie.style.zIndex="0";
+  document.body.insertBefore(boddie, document.body.firstChild); 
+  set_width();
+  plow.style.position="absolute";
+  plow.style.overflow="hidden";
+  plow.style.zIndex=9999;
+  plow.style.bottom="0px";
+  plow.style.left="-144px";
+  boddie.appendChild(plow);
+  for (i=0; i<flakes; i++) freeze_ice(Math.random()*shigh*3/4);
+  offset=0;
+  setInterval("winter_flakes()", speed);
+}}
+ 
+function freeze_ice(whyp) {
+  starty++;
+  offset++;
+  var f, t;
+  start_fall(starty, whyp);
+  f=document.createElement("div");
+  t=document.createTextNode(String.fromCharCode(snowflakes[starty%snowflakes.length]));
+  f.appendChild(t);
+  t=f.style;
+  t.color=colour;
+  if (ie_version && ie_version<10) t.filter="glow(color="+colour+",strength=1)";
+  else if (ie_version) t.boxShadow="0px 0px 2x 2px "+colour;
+  else t.textShadow=colour+' 0px 0px 2px';
+  t.font=fs[starty]+"px sans-serif";
+  t.position="absolute";
+  t.zIndex=1000+starty;
+  t.top=yp[starty]+"px";
+  t.left=xp[starty]+"px";
+  t.lineHeight=fs[starty]+"px";
+  flaky[starty]=f;
+  boddie.appendChild(f);
+}
+ 
+function start_fall(i, whyp) {
+  fs[i]=Math.floor(sizes*(.25+.75*Math.random()));
+  dx[i]=Math.random();
+  am[i]=8+Math.random()*sizes*.75;
+  dy[i]=1+Math.random()*2;
+  xp[i]=Math.random()*(swide-fs[i]);
+  yp[i]=whyp-fs[i];
+  le[i]='falling';
+}
+ 
+function set_width() {
+  var sw, sh;
+  if (typeof(window.innerWidth)=='number' && window.innerWidth) {
+    sw=window.innerWidth;
+    sh=window.innerHeight;
+  }
+  else if (document.compatMode=="CSS1Compat" && document.documentElement && document.documentElement.clientWidth) {
+    sw=document.documentElement.clientWidth;
+    sh=document.documentElement.clientHeight; 
+  }
+  else {
+    sw=document.body.clientWidth;
+	sh=document.body.clientHeight;
+  }
+  if (sw && sh && has_focus) {
+    swide=sw;
+    shigh=sh;
+  }
+  boddie.style.height=shigh+"px";
+}
+ 
+function winter_flakes() {
+  var i;
+  var c=0;
+  for (i=0; i<starty; i++) {
+    if (flaky[i] && le[i]!='tidying') {
+		if (yp[i]>shigh || xp[i]>swide || xp[i]<-fs[i]) {
+		  if (offset>0) offset--;
+		  boddie.removeChild(flaky[i]);
+		  flaky[i]=false;
+		}
+		else if (yp[i]+offset/flakes<shigh-0.7*fs[i]) {
+		  yp[i]+=dy[i];
+		  dx[i]+=0.02+Math.random()/20;
+		  xp[i]+=deeex;
+		  flaky[i].style.top=yp[i]+"px";
+		  flaky[i].style.left=(xp[i]+am[i]*Math.sin(dx[i]))+"px";
+		}
+		else if (le[i]=='falling') le[i]='landed';
+	}
+	if (flaky[i] && le[i]=='falling') c++;
+  }
+  if (c<flakes) freeze_ice(0);
+  if (offset>untidy*flakes && !tidying && Math.random()<.05) tidy_flakes();
+}
+ 
+function tidy_flakes() {
+  var i;
+  tidying=true;
+  for (i=swide; i>=-146; i-=2) setTimeout('plough('+i+')', speed*(swide-i));
+  setTimeout('tidying=false; offset=0;', speed*(swide-i));
+}
+ 
+function plough(x) {
+  var i, p;
+  plow.style.left=x+"px";
+  for (i=0; i<starty; i++) {
+    if (flaky[i] && le[i]!='falling') {
+	  p=xp[i]+fs[i]+am[i]*Math.sin(dx[i])-dy[i];
+	  if (p<0) {
+	    boddie.removeChild(flaky[i]);
+		flaky[i]=false;
+	  }
+	  else if (p>x && p<x+3.5) {
+	    le[i]='tidying';
+	    xp[i]-=2;
+	    if (Math.random()<.1) {
+		  yp[i]--;
+		  flaky[i].style.top=yp[i]+"px";
+	    }
+	    flaky[i].style.left=(xp[i]+am[i]*Math.sin(dx[i]))+"px";
+	  }
+	  else if (p>x+144 && yp[i]<shigh-0.7*fs[i]) {
+  	    yp[i]+=dy[i];
+		dx[i]+=0.02+Math.random()/10;
+		flaky[i].style.top=yp[i]+"px";
+		flaky[i].style.left=(xp[i]+am[i]*Math.sin(dx[i]))+"px";
+	  }
+	}
+  }
+}
+ 
+function set_scroll() {
+  if (typeof(self.pageXOffset)=='number' && self.pageXoffset) sleft=self.pageXOffset;
+  else if (document.body && document.body.scrollLeft) sleft=document.body.scrollLeft;
+  else if (document.documentElement && document.documentElement.scrollLeft) sleft=document.documentElement.scrollLeft;
+  else sleft=0;
+}
+ 
+function mouse(e) {
+  var x;
+  if (e) x=e.pageX;
+  else {
+	x=event.x;
+    set_scroll();
+    x+=sleft;
+  }
+  deeex=has_focus?Math.floor(-1+3*(x-sleft)/swide):0;
+}
+// ]]>
+</script>
+    
+    
+    
+    <style>
+    html {
+    background-image: url("/img/starbg.gif");
+    }
+    
+    
+    </style>
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="manifest" href="favicon/site.webmanifest">
+    <link rel="mask-icon" href="favicon/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+    
+  </head>
+  <body>
+  
+<!-- SCM Music Player https://www.scmplayer.net -->
+<script type="text/javascript" src="https://www.scmplayer.net/script.js" 
+data-config="{'skin':'skins/aquaPink/skin.css','volume':50,'autoplay':false,'shuffle':false,'repeat':1,'placement':'top','showplaylist':false,'playlist':[{'title':'ringing evil phone','url':'https://youtu.be/46uSpBM6Po4?si=dwjO17f2Hsi26lzy'},{'title':'eternal weaving','url':'https://youtu.be/u5LKdihgiLs?si=lDCusKFSzKirz1vE'},{'title':'fiery scream','url':'https://youtu.be/nCUtPgQ3R7g?si=iZ6-zJ103r8f4Ax9'},{'title':'higher higher','url':'https://youtu.be/NOQ8g56DV64?si=5V0icUIarMVRGigX'},{'title':'ironic blue','url':'https://youtu.be/sXLOK600GRs?si=b80R-_w2KbGNTumJ'},{'title':'le temps des fleurs','url':'https://youtu.be/0xdUNS5_JF4?si=vmEAeAsyLniD3diF'},{'title':'little romance','url':'https://youtu.be/TkU3tEhV6Ys?si=zSQp3UeiKA7tR0py'},{'title':'living on the edge','url':'https://youtu.be/8Oq0DkU-_PM?si=otiRdMDAxvLTTLwc'},{'title':'love it love it','url':'https://youtu.be/p793Rq4V4h8?si=kBK8cuQsxhuD5Aew'},{'title':'na na na summer night [bee]at','url':'https://youtu.be/g4yPBJUYppE?si=efczSY8VUVu-Ek_0'},{'title':'omoi no kakera','url':'https://youtu.be/Evw3xsIEjCo?si=8OCmc1mK6IwIutUr'},{'title':'ruby love','url':'https://youtu.be/rJRPbGfdy5Q?si=tl6k4hRF2aHIEV28'},{'title':'stippling','url':'https://youtu.be/yJUn9u5-fgA?si=ojdv73yRpVfw4gIh'},{'title':'the tempest night','url':'https://youtu.be/P9avQ3nUalg?si=mBxhdeUZEvhVjPcn'},{'title':'twilight pentagram','url':'https://www.youtube.com/watch?v=jATxwzlxbDM'},{'title':'undying holy love','url':'https://youtu.be/VYid9qHqVdE?si=pD8Zi-Z0duYOKC31'}]}" ></script>
+<!-- SCM Music Player script end -->
+
+
+
+
+  
+    <div class=wrapper>
+  
+
+    <div class="floater" style=" margin:0px 0px 0px 40px"><img src="img/wataru.webp" height="400"></div>
+    <div class="floater" style=" margin:330px 0px 0px 370px"><img src="img/ibara.webp" height="500"></div>
+    <div class="floater" style=" margin:370px 0px 0px 1150px"><img src="img/kanata2.webp" height="440"></div>
+
+
+
+    <div class="floater"><div class="window" style="width:250px; height: 320px;  margin:350px 0px 0px 100px; overflow:scroll">
+    <div class="title-bar">
+    <div class="title-bar-text">profile.txt</div>
+    <div class="title-bar-controls">
+      <button aria-label="Minimize"></button>
+      <button aria-label="Maximize"></button>
+      <button aria-label="Close"></button>
+    </div>
+    
+    </div>
+      <div class="window-body" style="text-align: center;">
+      <br><img src="img/nazunapfp.gif" height="160">
+      <h2>aurelly</h2>
+      <p>rank 101 || player since 2021
+      <br><br>
+      faves include eichi, nazuna, shu, kanata, arashi<br><br>
+      fave r/ships include kanakao, eiritsu, ibahaji, nazushu!
+      </p>
+      
+      
+      </div></div></div>
+    
+    <div class="floater" style=" margin:70px 0px 0px 100px">
+    <h1><a href="/index">go back?</a></h1></div>
+    
+    <div class="window" style="width: 800px; height: 500px; 430px; margin:140px 0px 0px 550px; ">
+    <div class="title-bar">
+    <div class="title-bar-text">anst.txt</div>
+    <div class="title-bar-controls">
+      <button aria-label="Minimize"></button>
+      <button aria-label="Maximize"></button>
+      <button aria-label="Close"></button>
+    </div>
+    
+    </div>
+    
+      <div class="window-body">
+        <menu role="tablist">
+          <li role="tab"><button class="tablinks" onclick="openCity(event, 'landing')">landing</button></li>
+          <li role="tab"><button class="tablinks" onclick="openCity(event, 'log')">log</button></li>
+          <li role="tab"><button class="tablinks" onclick="openCity(event, 'merch')">merch</button></li>
+          <li role="tab"><button class="tablinks" onclick="openCity(event, 'faves')">faves</button></li>
+          <li role="tab"><button class="tablinks" onclick="openCity(event, 'profile')">profiles</button></li>
+          <li role="tab"><button class="tablinks" onclick="openCity(event, 'chatbox')">chatbox</button></li>
+
+        </menu>
+      <div class="window" style="width:770px; height: 430px; overflow:scroll">
+      <div class="window-body">
+        <div class="tabcontent" id="landing">
+          <h1>ensemble stars landing page</h1>
+          <p>here is my enstars diary. this is a heavy wip at the moment. probably always will be.</p>
+         <img src="img/whoseichi.JPG" height="240">   <img src="img/enstarsgrade.jpg" height="130">
+
+      </div>
+      <div class="tabcontent" id="log" style="display:none">
+      <h1>reading log</h1>
+      <p>
+      inspired by <a href="https://honeymilk.neocities.org/log">honeymilk</a>!!<br><br>
+      oh boy. enstars. my favorite idol politics soap opera. in general since 2021, i think i've read around ~70 stories in total? mostly focusing on wataru, kanata, the marine bio club, the theatre club, switch, and eden! anyways. i'm on a reread mission for !-era stories right now! this time, i'm going by release date (NOT ALL OF THE STORIES THOUGH. OMFG.) instead of willy nilly based on characters. this list is also sorted by release date. my main focuses this time around besides my faves are generally nazuna, kaoru, eichi, midori, and tsumugi! in terms of !!-era, I'm generally reading for both tatsumi and kohaku but am also unfortunately allergic to the main story. notes are added for nearly everything with a detail dropdown. <em>all summaries taken from <a href="https://ensemble-stars.fandom.com/wiki/The_English_Ensemble_Stars_Wiki">the enstars wiki</a>/bluefilaments. notes are not spoiler free. quotes are credited/linked. any uncredited quotes are from the english localization.</em><br><br>
+      </p>
+      <h3>key:</h3>
+      <p>
+      &#9829;: favorite<br>
+      &#8635;: need to reread<br>
+      &#9785;: evil.<br>
+      </p>
+      
+      <h3>!-era</h3>
+      <b>release date: 2015</b>
+      <details>
+      <summary>Main Story: Act 1, Heirarchy &#9785;</summary>
+      <p><b>notes:</b> early enstars is a SLOG. why is hokke so sexist. why have none of them ever talked to a girl before. i hate it here. funnily enough, this is the first time i've actually read the first main story! somehow! i should have read it sooner, but besides the explanation of yumenosaki's status quo (student council always wins, no creativity allowed, rigged dreamfes, trickstar revolution), it sucks ass.</p>
+      </details>       
+      <details>
+      <summary>Main Story: Act 2, Rebellion &#9785;</summary>
+      <p><b>notes:</b> still nothingburger. it was nice seeing the introduction of the light music club and rabits. that's about it.</p>
+      </details>     
+      <details>
+      <summary>Main Story: Act 4, Kingdom</summary>
+      <p><b>notes:</b> yay! eichi is here! love this guy! the story FINALLY picks up here. i refuse to believe fine is THAT popular though. if i saw rainbow circus live i would just start crying on the spot.</p>
+      </details>  
+      <details>
+      <summary>Main Story: Act 5, Ensemble</summary>
+      <p><b>notes:</b> THANK GOD IT'S OVER. This entire story is way longer than it needs to be. It was pretty funny seeing the other units show up as mini-bosses, and eichi was great as always!</p>
+      </details>
+      <details>
+      <summary>Lift the Curtains! Yumenosaki Circus</summary>
+      <blockquote>
+      <em>If you could, don't tell anyone I was talking with the lion. <a href="https://enstars-translations.tumblr.com/circus">(renna)</a></em>
+      </blockquote>
+      <p><b>summary:</b> When the cherry blossom trees have been completely covered in green, fine participates in a 'circus' as part of a new DreamFes experiment. It seems a helper is assigned to assist Tori, who isn't used to acrobatic movements...<br><br>
+      <b>notes:</b> surprisingly uneventful! eichi's lion monologue is iconic + his final monologue is significant too (setup for eichi/tori later conflict, eichi's current point in development, wataru is There), but other than that this story was kind of just a lot of fluff. to be fair it probably has about as much fluff as some of the other stories here but i've never really cared all that much for tori (ive read all of the significant fine stories he's just not the most compelling character around to me).</p>
+      </details>
+      <details>
+      <summary>Sweets Patisserie</summary>
+      <p><b>notes:</b> oh my god. knights are a disaster. i love them. really entertaining for such a short story! Loved the "ritsu's pastries look horrendous but taste amazing" factoid and izumi's bitchiness (the acne bit?? literally me). This story was also great for how it clarified knights' current status quo: leo is gone, they're a bit down after losing the ddd, everyone is a disaster + mostly working for themselves, arashi is trying to keep it together, and tsukasa is There. obligatory mention of the naru aggressions that i was NOT expecting btw. holy shit she cannot catch a break! izumi and tsukasa just kept going...crying for her right now :[</p>
+      </details>
+      <details>
+      <summary>At Your Service! UNDEAD Cafe</summary>
+      <p><b>summary:</b> The School Festival is held every year, and the other units have started preparing for their displays. UNDEAD has yet to come up with anything, but Kaoru announces that he wishes to help with that. Just what on earth is his ingenious idea?<br><br>
+      <b>notes:</b> cute fluff! nice to read for kaoru's earlier characterization (hitting on anzu every other second) since i skipped the third main story arc. koga and rei are still kicking each other in the shins. also nice to read for more explanations of yumenosaki's current status quo after trickstar's victory over the student council.</p>
+      </details>
+      <details>
+      <summary>Challenge! Tanabata Festival Wishes</summary>
+      <blockquote>
+      <em>Honestly, why does Eichi even insist on owning that crackpot? Just looking at him gives me a headache. <a href="https://maluridae.dreamwidth.org/16134.html">(shoe)</a></em>
+      </blockquote>
+      <p><b>summary:</b> The Transfer Student is steadily gaining accomplishments and spends her busy days planning dreamfes that Jin has assigned to her. As she gains cooperation from the students of the idol course, the preparations for Tanabata are going smoothly, but Mitsuru can't seem to calm down...<br><br>
+      <b>notes:</b> It's really funny to me that Rei is a super senior and therefore takes the title of "oldest yumenosaki student" from nazuna. features fun appearances from wataru and kaoru (WHY IS WATARU THE BUS DRIVER) and is a nice exploration of the early rabits dynamic! also features chessboard-type scheming from eichi in relation to anzu. I actually really love nazuna right now I don't know why I totally skated over his character three years ago but I love him now! Keito's respect of him was a really nice bit of foreshadowing. </p>
+      </details>
+      <details>
+      <summary>Set Sail! Pirates at Sea Festival &#9785;</summary>
+       <blockquote>
+      <em>The fuck? Are you horny? Bastard, is that all you're thinking of!? <a href="https://enstars-translates.dreamwidth.org/5151.html">(renna)</a></em>
+      </blockquote>
+      <p><b>summary:</b> RYUSEITAI will be holding a Pirate Festival at the beach behind the academy, and the Transfer Student arranges for UNDEAD to participate as well. As the members fire themselves up, a festival hotter than the midsummer rays will begin.<br><br>
+      <b>notes:</b> edit: yeah... this one's rough. i don't know why i reread this actually. it's kinda useless. has funny bits and a cute kaokana moment (kaoru mellowing out the second he's alone with kanata oh my god. oh my god.) but also has certified early enstars writing issues (the game's treatment of arashi and adonis... babygirls im getting you out of there...) which kinda just killed the story.
+      </details> 
+      <details>
+      <summary>Yumenosaki Restaurant</summary>
+      <blockquote>
+      <em>Ah, I'll carry the rest — can you ask you to go help out Wataru? Wataru will start sulking if I keep you all to myself, after all. <a href="https://maluridae.dreamwidth.org/6296.html">(shoe)</a></em>
+      </blockquote>
+      <p><b>notes:</b> cute! features wataru and eichi being attached at the hip + their lunch date turning into them helping anzu out. nice look into wataru/eichi's relationship away from the rest of fine at the beginning of the game.</p>
+      </details>
+      <details>
+      <summary>Farewell! Festival of Memories and Quarrels</summary>
+      <blockquote>
+      <em>Come soon, Eichi. I, too, have always wanted to quarrel with you. No ー I’ve wanted spend my youth laughing and crying with all my might. I`m sorry for making you wait. I`ve finally arrived at your heart. <a href="https://dreamyproject.dreamwidth.org/9079.html">(dreamyproject)</a></em>
+      </blockquote>
+      <p><b>summary:</b> On a certain day during summer break, Keito is left absentminded and Souma indignant as AKATSUKI suddenly receives an order from Eichi to disband. They decide to battle against fine in order to remove the order, but will they be able to obtain victory...?<br><br>
+      <b>notes:</b> REALLY GOOD. covers keito and eichi's childhood relationship, as well as the formation of akatsuki and its changing purpose. also has anzu tormenting keito. 10/10.</p>
+      </details>
+      <details>
+      <summary>Deep Sea Mystery</summary>
+      <blockquote>
+      <em><a href="https://mandytl.dreamwidth.org/">(mandy)</a></em>
+      </blockquote>
+      <p>
+      <b>notes:</b> cute!! not very significant, but it was nice to see the early marine bio dynamic. </p>
+      </details>
+      <details>
+      <summary>Rebellion! The King's Horseback Ride</summary>
+      <blockquote>
+      <em><a href="https://shivalries.dreamwidth.org/79604.html">(shivalries)</a></em>
+      </blockquote>
+      <p><b>summary: </b>Leo has returned to the academy, as well as the original popular and proficient Knights. However, Tsukasa is disillusioned to find that Leo is not how he had imagined. Leo declares 'judgement' to the awkward unit.<br><br>
+      <b>notes:</b> Leo's introduction! solid knights story as a whole, with lots of lore hints (leo, eichi, nazuna) as to what exactly happened last year. nice to have the plot finally pick up.</p>
+      </details>
+      <details>
+      <summary>Starry Night Festival</summary>
+      <blockquote>
+      <em><a href="https://acarnivalofstars.tumblr.com/post/135355419825/ensemble-stars-event-shine-a-sparkling-starry">(carnivalofstars)</a></em>
+      </blockquote>
+      <p>
+      <b>notes:</b> extremely uneventful, but has nazuna choir boy lore and kanata handing out stuffed animals! </p>
+      </details>
+      <br><b>release date: 2016</b>
+      <details>
+      <summary>Phantom Thieves VS Detectives &#9829; &#8635;</summary>
+      <blockquote>
+      <em>Humans end up “yearning”. No matter how wonderful a trick may be, watching it being performed over and over again will eventually make one go “whatever”. Hibiki Wataru knew that, and he was terrified. <a href="https://maluridae.dreamwidth.org/6702.html">(shoe)</a></em>
+      </blockquote>
+      <p><b>summary:</b> Knights and Ra*bits perform in an 8-day long live ranked as the newly-establised S3. Divided between phantom thieves and detectives, the curtains rise on this new live?!★<br><br>
+      <b>notes:</b> WATATOMO SUBPLOT YOU WILL ALWAYS BE FAMOUS!! mostly lighthearted knights/rabits interactions, and wataru is the bus driver until he has the most insane monologue ever! great wataru and tomoya stuff, especially since we haven't seen much character introspection of them yet.</p>
+      </details>       
+      <summary>Triumph of the Emperor</summary>   
+      <details>
+      <summary>Tea Party</summary>   
+      <blockquote>
+      <em>(Well, as long as he's enjoying himself. Eichi is also probably passing down something important to his juniors. Look at that face you're making — you're not a monster who can only devour dreams and destroy. Enjoying club time, enjoying youth to its fullest... like an everyday high school student. It's only when you're with the ones in the tea club that you're able to just be "simply Tenshouin Eichi".)<a href="https://maluridae.dreamwidth.org/13474.html">(shoe)</a></em>
+      </blockquote>
+      <p><b>summary:</b> Usually, the tea club meets at the garden terrace, but... On a beautiful day, at a tea party outside, Keito's secret is apparent.<br><br>
+      <b>notes:</b> OMG. I love the tea club. So much cute Eichi stuff here...love him lots. Mainly features Eichi tormenting Keito with an old alice in wonderland doujin. The thing that always gets me in enstars, especially with the seniors, is finding happiness in normality...burdened characters smiling without a care in the world...so good. like with wataru and tomoya in ptvd!</p>
+      </details>
+       <details>
+      <summary>Repayment Festival/White Day</summary>
+      <blockquote>
+      <em>And in this long life... if I can meet somebody again who would envelope me with love, that'd be a matter of celebration.<a href="https://maluridae.dreamwidth.org/23620.html">(shoe)</a></em>
+      </blockquote>
+      <p><b>summary:</b> In March, a Chocolat Fes-like live will start! It appears Koga is having some issues with Rei hitting back with words of rejection!?<br><br>
+      <b>notes:</b> BOY WHY ARE WE DOING GRADUATION IN 2016. This feels way too early to do a repayfes story? But I digress. Unless I missed something, this is the first Big story we've got for UNDEAD, and mainly features 2wink's progress after christmas (i missed that story oops), deadmanz's return, and the seniors' plans for after graduation. Really great stuff featuring a mellowed out kaoru, although he's not in that many chapters at the end of the day. The bit about his mom though...i wanna hug him so bad. His conversation with souma is also SO sweet, I really love the marine bio club and their dynamic as a whole. Nice hints towards deadmanz and rei's past self. more to be discovered in future stories!</p>
+      </details>
+      
+      <details>
+      <summary>Reminiscence＊End of the Marionette's Strings &#9829;</summary>
+      <blockquote>
+      <em>However, at least I shall be with you until the end. Nito, Kagehira, my youth... my beloved "Valkyrie." <a href="https://doublerainbow82.livejournal.com/28733.html">(doublerainbow82)</a></em>
+      </blockquote>
+      <p><b>summary:</b>Nazuna starts thinking about the reason for Valkyrie's departure—and fine. The story of the Five Eccentrics' past begins...<br><br>
+      <b>notes:</b> Valkyrie's bombastic entrance, and the first war story too! Lots and lots of backstory for essentially everyone who shows up- from Arashi's crush on Kunugi-sensei and friendship with Mika to Kuro's past with his family, Shu, and Nazuna. This is also probably the best unit introductory story yet, with ample time to explore ex-valk's dynamic and the tragedy that ultimately befalls them. Also includes Wataru's early relationship with Tomoya, as well as his reasons for joining fine (tldr eichi LMFAO). Really interesting how this is the first look into the war that we get, especially paired with magiasse (released later this year). Although this is Nazuna's firsthand account, its arguably the one closer to what public perception of the war would have been, in contrast to the clear behind the scenes perspective + eichi scheming of magiasse. ANYWAYS. here's to Nazuna and becoming human &#9829; </p>
+      </details>   
+  
+      <summary>The Flag's Honor ＊ Flower Festival</summary>
+      <summary>Palace of the Ocean</summary>
+      <summary>Toybox</summary>
+
+      <summary>Rainy Season's Blossoms</summary>
+      <details>
+      <summary>Scout! Wasteland Gunman / WANTED!!! &#9829;</summary>
+      <blockquote>
+      <em>Yaaay, peace...★ Fufu. I got a nice photo taken- I like it. Maybe I should make this my funeral picture? Putting the "fun" in funeral...𝅘𝅥𝅮 <a href="https://maluridae.dreamwidth.org/38382.html#cutid1">(shoe)</a></em>
+      </blockquote>
+      <p><b>summary:</b> Eichi is interested in the arcade. He asks Kaoru to go with him, but all of their classmates end up coming along...? <br><br>
+      <b>notes:</b> oh i absolutely love this story. classic class 3a shenanigans, a sweet kaoru moment at the end, and absolutely hilarious eichi + shu interactions. what more could you ask for?</p>
+      </details> 
+      <details>
+      <summary>Dance Performance! Thoughts That Bridge the Milky Way &#9829;</summary>
+      <blockquote>
+      <em><a href=""></a></em>
+      </blockquote>
+      <p><b>summary:</b> Tanabata Festival approaches. Valkyrie did not expect to participate, but the words that Eichi lets loose trouble Shu...<br><br>
+      <b>notes:</b> HOLY SHIT. essentially a yassified version of the tanabata festival event from last year. both epilogues, the shu/kanata one and the eichi/wataru one are absolutely stellar. some really amazing certified evil eichi scheming, as well as setup for the eichi/keito conflict in quarrelfes. speaking of eichi's scheming, he actually makes so many food metaphors here?? unexpected but so fun.  more continuation of the exvalk reconciliation arc too, with shu's continued protectiveness over nazuna and a wonderful interaction with them onstage as valk takes rabits' place. there's also a really cute wataru/keito talk here about being eichi's left anf right hands.</p>
+      </details>
+      <details>
+      <summary>Reminiscence＊Gathering of the Three Magicians &#9829; &#8635;</summary>
+      <blockquote>
+      <em>You are being slaughtered by the parts within all of you that are human. <a href="https://maluridae.dreamwidth.org/tag/%21magicians+assemble">(shoe)</a></em>
+      </blockquote>
+      <p><b>summary:</b> Spring. Some days after the DDD ends, Switch was trying to hold a DreamFes in the school. Eichi is made to recall last year's incident by the new unit. The second chapter of fine and the Five Eccentrics' story, continuing into today.<br><br>
+      <b>notes:</b> probably one of my favorite enstars stories ever! back in 2021 i read this one SO many times. it was honestly concerning. the tragic story of the oddballs never fails to wrench my heart. i can't wait to reread it!</p>
+      </details> 
+
+      <summary>Brilliance★Knights' Starlight Festival &#8635;</summary><br>
+      <b>release date: 2017</b>
+      <details>
+      <summary>Eccentric &#9829; &#8635;</summary>
+      <p><b>summary:</b> It's winter break, and Natsume and the transfer student bump into each other downtown as they're both there for work. Furthermore, they encounter their oddball seniors by chance as well...?<br><br>
+      <b>notes:</b> </p>
+      </details> 
+
+      <summary>Setsubun Festival &#8635;</summary>
+
+      <summary>Sparkling First Years</summary>
+
+      <summary>Easter Night &#8635;</summary>
+      
+      <summary>Purple Wysterias of May &#8635;</summary>
+      
+      <details>
+      <summary>Keep in Character! The Spectacular Cinderella Show &#8635;</summary>
+
+      <p><b>summary:</b> The Drama Club is planning on doing a performance for the school festival. Tomoya, who is not used to performing before others, is chosen for the lead role of 'Cinderella'!<br><br>
+      <b>notes:</b> </p>
+      </details>
+      <summary>Reminiscence＊Monochrome Checkmate &#9829; &#8635;</summary>
+      
+      <summary>Kiseki☆The Preliminary Match of the Summer Live </summary>
+      <summary>Reminiscence＊The Crossroads of Each One &#8635;</summary>
+    
+      <summary>Pleiades Night &#9829; &#8635;</summary>
+      <details>
+      <summary>Drop＊The Far Sea and the Aquarium &#9829;</summary>
+      <blockquote>
+      <em>Also, in hard times, I'd probably want to depend on someone. Even if it was a bother to them. After all, if I don't get a nice fresh filling of love, I'll dry up and die. I think you're like me, too. <a href="https://310mc.github.io/aquarium/">(310mc)</a></em>
+      </blockquote>
+      <p><b>summary:</b> Kaoru and Anzu search at the aquarium for the missing Kanata. Souma joins them.<br><br>
+      <b>notes:</b> Such a cute and sweet low-stakes story with ample exploration into kaoru, kanata, madara, and anzu's characters! one of my absolute favorites!</p>
+      </details>
+      <summary>Kiseki★Blitzkrieg Autumn Live</summary>
+      <summary>Noel＊The Angels' Starlight Festival &#8635;</summary>
+      
+      <br><b>release date: 2018</b>
+      <summary>Zodiac 2 </summary>
+      
+      <summary>Beasts &#8635;</summary>
+     
+      <summary>Resurrection Sunday &#8635;</summary>
+      
+      <summary>Gang &#8635;</summary>
+   
+      <details>
+      <summary>Performance! The Tragicomedy of Romeo and Juliet &#9829; &#8635;</summary>
+      <blockquote>
+      <em><a href="https://esotl.tumblr.com/post/716474120888582144/performance-the-tragicomedy-of-romeo-and-juliet">(estol)</a></em>
+      </blockquote>
+      <p><b>summary:</b> A Romeo and Juliet in which Romeo is a girl, and Juliet comes at her with animosity. The drama club’s performance this time does not at all seem to be a normal one, and... <br><br>
+      <b>notes:</b> lesbian crossdressing romeo and juliet you are so special in my heart forever and ever</p>
+      </details>
+      <summary>Bridal &#8635;</summary>
+     
+      <details>
+      <summary>Comic World &#8635;</summary>
+      <p><b>summary:</b> Keito discovers an interesting webcomic that has gained considerable popularity—but its characters are modeled after the students at Yumenosaki Academy...<br><br>
+      <b>notes:</b> with all that monologuing on stage i'm sure in-universe enstars rpf goes CRAZY</p>
+      </details>
+      <summary>Summer Vacation &#8635;</summary>
+     
+      <summary>Cheval Live</summary>
+      <summary>Music Festa</summary>
+
+      <details>
+      <summary>Black Tea &#9829;</summary>
+      <blockquote>
+      <em>I'd feel a little lonely if you died, you know. <a href="https://haranami.dreamwidth.org/298.html">(haranami)</a></em>
+      </blockquote>
+      <p><b>summary:</b> Tori finds Ritsu, who is playing hide-and-seek with the others in the tea club. He's invited to tea, where he hears the origin story of the club. <br><br>
+      <b>notes:</b> Quite possibly one of the best scout stories of all time! It has a very different point of view to the proceedings of the war, and also tackles Ritsu's thing of just Being There all the time. His and Eichi's mind games are SO much fun to watch, and their relationship, especially in chapter 7, ends up being so sweet in its own fucked up way. I really, really do love this story.</p>
+      </details>
+      <summary>Cats and the Camellia Train</summary>
+      <br><b>release date: 2019</b>
+      <summary>Diner Live</summary>
+      <summary>Hot & Elegant Chocolat Fes &#8635;</summary>
+      <details>      
+      <summary>Transparency and Masks &#9829; &#8635;</summary>
+      <p><b>summary:</b> Wataru declares that the drama club will be disbanded when he retires from the club. In order to overturn the decision, they need to inherit the symbol representing the club president that's been passed down through the generations... <br><br>
+      <b>notes:</b> </p>
+      </details>
+      <details>
+      <summary>Wonder Game &#9829; &#8635;</summary>
+      <p><b>summary:</b> Due to Tsumugi's hasty response, Eden and Switch are set to perform in a joint live. Natsume doesn't consent to this, but Tsumugi says that this Wonder Game is an important proposal for him...<br><br>
+      <b>notes:</b> </p>
+      </details>
+      <details>
+      <summary>Meteor Impact &#9829; &#8635;</summary>
+      <blockquote>
+      <em>i am sorry for being weak... i am sorry for being a failure as a god.<br>...i'm Terrified, chiaki. <a href="https://310mc.github.io/meteor_impact">(310mc)</a></em>
+      </blockquote>
+      <p><b>summary:</b>Two years ago. Chiaki comes to the pool to clean up the mess made by that era's Ryuseitai when he finds Kanata crouching down at the bottom. This is the story of a boy who longed to be a hero, and a boy who was a god. <br><br>
+      <b>notes:</b> INSANE STORY. REALLY NEED TO REREAD THIS ONE.</p>
+      </details>
+      <summary>Operetta</summary>
+      <details>
+      <summary>EP:Link</summary>
+      <blockquote>
+      <em><a href=""></a></em>
+      </blockquote>
+      <p><b>summary:</b> <br><br>
+      <b>notes:</b> </p>
+      </details>
+      
+      <h3>to-read</h3>
+      <p>
+      supernova<br>
+      milky way<br>
+      romantic comedy<br>
+      human comedy<br>
+      
+      
+      </p>
+
+
+      <h3>!!-era</h3>
+      
+      <br><b>release date: 2020</b>
+
+      <summary>Date Plan</summary>
+      <summary>Motor Show</summary>
+      <details>
+      <summary>Tempest &#8635;</summary>
+      <p><b>summary:</b> All members of fine are getting busier at their own jobs, but Tori hopes they can do more activities together as a unit. Meanwhile, Tori finds Yuzuru spacing out frequently, so he turns to Eichi and Wataru for help...<br><br>
+      <b>notes: </b>my jaw was on the floor when i read this back in 2021 but i can't remember why.</p>
+      </details> 
+      <summary>Conquest</summary>
+      <summary>Hansel and Gretel</summary>
+      <summary>Night Club</summary>
+      <summary>Learning from the Past</summary>
+      <details>
+      <summary>A Dark Night's Passing</summary>
+      <blockquote>
+      <em>Time for plan B then... Assassinate GFK.<br>
+      Are you punning "plan B" and "Crazy:B"?<br>
+      No, it's a pun on GFK and JFK𝅘𝅥𝅮
+      </em>
+      </blockquote>
+      <p><b>summary:</b>Kohaku is carrying on an investigation for a certain reason. When he's following a clue, Madara senses his presence. After knowing Leo is related to the person Kohaku is after, Madara tries to join his investigation...<br><br>
+      <b>notes:</b> I love Double Face! Too heavy on the long-winded explanations, but a solid debut story overall. with every story i grow more and more attached to mama and kohaku.</p>
+      </details> 
+      <summary>Dead End Land</summary>
+      <details>
+      <summary>Summer Snow &#9829;</summary>
+      <p><b>summary:</b> Rei hears a rumor that there's a youkai within ES that pulls people into the water, so he and Hinata seek out Kanata to find out the truth—and get caught up in a seemingly unavoidable situation. <br><br>
+      <b>notes:</b></p>
+      </details> 
+      <details>
+      <summary>Neverland &#9829; &#8635;</summary>
+      <blockquote>
+      <em><a href="https://iridesenescence.dreamwidth.org/10527.html">iridesenescence</a></em>
+      </blockquote>
+      <p><b>summary:</b> Shu returns to Japan to prepare for the Japan Neverland Cup, an artistic music festival. Mika has been preparing for Shu's return and the upcoming music event, but his project proposal hits a bottleneck, and he gets lost on the street...<br><br>
+      <b>notes:</b></p>
+      </details> 
+      <summary>Werewolf</summary>
+      <details>
+      <summary>BOGIE TIME &#9829; &#8635;</summary>
+      <blockquote>
+      <em>Jimenyan, Anzu-san too! Get away from that man immediately! <a href="https://hyenahunt.tumblr.com/post/670303788404539392/translation-variety-and-tagbogie-time">(jay)</a></em>
+      </blockquote>
+      <p><b>summary:</b>Nagisa decides on his own to let Eden appear on a variety show that has been avoided since their debut. His arbitrary decision totally disrupts Ibara's original plan. Meanwhile, Hiyori and Nagisa secretly change the script of the variety show, making all Eden members and their co-stars, Ra*bits, form one-to-one duos...<br><br>
+      <b>notes:</b> THIS IS TRULY THE STORY OF ALL TIME. ULTIMATE FAVORITE FOREVER AND EVER.</p>
+      </details>
+      <summary>Merry Xmas</summary>
+    
+      <br><b>release date: 2021</b>
+
+      <details>
+      <summary>Antique Legend &#9785;</summary>
+      <blockquote>
+      <em><a href="https://bakemonoremy.dreamwidth.org/">(bakemonoremy)</a></em>
+      </blockquote>
+      <p><b>summary:</b>An antique fair is held near the ES. Sensing a suspicious scent, the two members of Double Face force their way into the stage of Valkyrie and corner them for intelligence. But, unexpectedly, they unveil the secret of Mika...<br><br>
+      <b>notes:</b> WAY TOO LONG FOR THE STORY THAT IT IS. nice thoughts about where the characters are at in this point in time in regards to the past, as well as cute interactions, but the climatic realization could have been done in a MUCH shorter amount of stories.</p>
+      </details>
+      <summary>White Lily</summary>
+
+      <summary>RELOADED</summary>
+      <details>
+      <summary>Pretty Mission</summary>
+      <blockquote>
+      <em>...You’re right. In today’s society, the feelings and opinions of people like “us” aren’t exactly respected. But if I were to become an idol beloved by everyone the world over, and if they came to believe that what I say is right, then maybe... <a href="https://twitter.com/allegiantheart">(allegiantheart)</a></em>
+      </blockquote>
+      <p><b>summary:</b> Tori isn't in very high spirits during the regular meeting for the Pretty 5. Arashi gently nudges him outside and asks him about it.<br><br>
+      <b>notes:</b> has the most insane plot twist in any enstars story ever tbh! this story is my roman empire. cant believe enstars namedropped same sex marriage.</p>
+      </details>
+      <br><b>release date: 2022</b>
+      <details>
+      <summary>Romantic? Date</summary>
+      <p><b>summary:</b> The idols have been asked to star as characters in the dating sim video game Love★Star. The filming is to be done in pairs, but HiMERU and Tatsumi seem to be having trouble...<br><br>
+      <b>notes:</b> HUH??? another one of those stories where enstars decides to be extremely unsubtly meta and also baity and also kinda stupid. some nice stuff for himeru and tatsumi by the end. the rest of it is uhh. sure! shout out to tatsumi for saying incest is bad??? </p>
+      </details>
+      <details>
+      <summary>Spring Evening's Respite &#9829;</summary>
+      <blockquote>
+      <em>All I ask is for you to stand as my partner 'till the bitter end. Don't run away anymore, "Mikejima Madara". I can't entrust my back to anyone 'sides you, after all. <a href="https://www.tumblr.com/doublefaceliker2808/685332472239636480/spring-evenings-respite-masterlist">(doublefaceliker2808)</a></em>
+      </blockquote>
+      <p><b>summary:</b> Kohaku is called to the office by Ibara. He expects behind-the-scenes work, but he's asked to make a normal live proposal. He asks Hinata for advice, and finds Madara during a meeting to tell him that he wants to go to the arcade...<br><br>
+      <b>notes:</b> screaming. sobbing. crying even! besides this story being the cutest thing ever (MAMA TAKING KOHAKU TO THE ARCADE...AUGH.), it's really great to see a larger character focus and less of a main story yapfest from a double face story! the recurring motif about the cherry blossoms culminating in that last epilogue with rinne about love makes me feel sooooo normal. so incredibly normal!</p>
+      </details>
+      <details>
+      <summary>Reminiscence＊The Obbligato Played by Iridescence &#9829;</summary>
+      <blockquote>
+      <em>Tatsumi Kazehaya, Tatsumi Kazehaya, Tatsumi Kazehaya- I want to become like you. No, I want to <b>be</b> you. <a href="https://hyenahunt.tumblr.com/post/682996738001387520/in-order-to-revitalise-its-affiliated-schools">(jay)</a></em>
+      </blockquote>
+      <p><b>summary:</b> CosPro has organized a project named COMP to revitalize its schools. As their students, Eden, Tatsumi, and HiMERU gather to perform. With the theme of school memories, Jun realizes that HiMERU isn't quite the same as he once was...<br><br>
+      <b>notes: </b>tatsumi my disabled christian socialist jesus allegory KING!!! okay jokes aside, Obbligato is truly so well done. It's got a very different feel from the other reminscence stories, and honestly might be one of the darkest stories that Enstars has to offer. Not just in literal content, but how it develops its characters around that content. I loved so many smaller details of this story too; such as Kaname's obsession with Tatsumi, as well as the whole jesus/judas thing they had going on around halfway through??? Tatsumi's character especially was super interesting- reading about his family's generational trauma (due to being hidden christians) and the impact it has had on him was very poignant. I still have to sit on this story, but OH MY GOD. Boy there are So Many Themes.</p>
+      </details>
+      <h3>to-read</h3>
+      <p>
+      princess kaguya<br>
+      sanctuary<br>
+      sudden death<br>
+      spider<br>
+      nighthead<br>
+      origin/altered<br>
+      last mission<br>
+      ABYSS<br>
+      HOLISTIC HOLIC<br>
+      
+      </p>
+      
+      <h3>idol stories</h3>
+      <details>
+        <summary>Cinderella Burning at the Stake's Stage (tomoya)</summary>
+        <blockquote>
+        <em>Let this be a lesson to you, to avoid repeating the same tragedy. Until you become a prince that can save all the cinderellas in the world. <a href="https://tomoya.moe/tl/idol_story/tomoya/cinderella_burning_at_the_stakes_stage">(ren)</a></em>
+        </blockquote>
+      <p><b>notes:</b> sorry this idol story is one of the most insane idol stories ever in the best way possible i HAD to include it somewhere</p>
+
+        </details>
+      <summary>wavering water surface (kaoru)</summary>
+      <summary>let me hear your voice (nazuna)</summary>
+      <summary>unbroken bond (nazuna)</summary>
+      <summary>song of the garbage dump (mika)</summary>
+      <summary>lionheart (novel)</summary>
+      
+      
+      <h3>other</h3>
+      <details>
+      <summary>Paradise (engirls)</summary>
+      
+      <p><b>notes:</b> https://ensemble-girls.fandom.com/wiki/Paradise</p>
+      </details>
+      <details>
+      <summary>lionheart (novel)</summary>
+      <p><b>notes:</b> https://maluridae.dreamwidth.org/38797.html</p>
+      </details>
+      <details>
+      <summary>daydream (novel)</summary>
+      
+      <p><b>notes:</b> https://maluridae.dreamwidth.org/5841.html</p>
+      
+      </details>
+      <h3>to-read</h3>
+      <p>
+      crosstalk<br>
+      blackbird<br>
+      </p>
+      
+      
+      
+      
+      <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+      </div>
+      
+      
+      <div class="tabcontent" id="merch" style="display:none">
+      <h1>my merch collection!!</h1>
+      <img src="img/enstmerch1.jpg" height="300">  <img src="img/enstmerch4.jpg" height="300">
+
+      <p>MY WATARU NUI!! my pride and joy...  +  my small but humble collection of pins and keychains! the kanata heart shaped one was SO expensive. it was like 15 dollars??? but it's my fave pin out of all of these so...what ever...</p><br>
+      <img src="img/enstmerch8.jpg" width="300">      <img src="img/enstmerch5.jpg" height="300">
+      <p>okay this is a shitty photo, but this switch constellation map is my FAVORITE piece of enstars merch that i own! it's so cool! + my ticket collection :]</p><br>
+      <img src="img/enstmerch6.jpg" height="230">
+      <img src="img/enstmerch7.jpg" height="230">
+      <p>DON'T ASK ME WHY I HAVE SO MANY PASHAS. I DON'T KNOW EITHER.</p>
+            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+      </div>
+      
+      <div class="tabcontent" id="faves" style="display:none">
+      <h1>faves</h1>
+      <b>era (story):</b> ! era<br><br>
+      <b>!-era story:</b> black tea, aquarium, magicians assemble<br><br>
+      <b>!!-era story:</b> bogie time, obbligato<br><br>
+      <b>app:</b> enmusic<br><br>
+      <b>song:</b> little romance<br><br>
+      <b>solo:</b> ironic blue (izumi)<br><br>
+      <b>class:</b> 3a (!-era)<br><br>
+      <b>club:</b> marine bio club<br><br>
+      <b>unit (story):</b> switch<br><br>
+      <b>unit (discography):</b> crazy:b, valkyrie<br><br>
+      <b>temporary unit:</b> <br><br>
+      <b>shuffle unit:</b> moonlight disco<br><br>
+      <b>!!-era unit:</b> double face<br><br>
+      <b>card:</b> <br><br>
+      
+      
+      
+      <br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+      </div>
+      
+      
+      <div class="tabcontent" id="profile" style="display:none">
+
+      <h1>friend me on enstars!! (music (jp)/music(en))</h1>
+      <img src="img/IMG_1248.png" height="300">
+      <img src="img/IMG_1251.png" height="300">
+       <br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+      
+      </div>
+      
+      <div class="tabcontent" id="chatbox" style="display:none">
+
+      <h1>lets chat about enstars! send a message :]</h1>
+      <iframe src='https://iframe.chat/embed?chat=26488140' id='chattable' frameborder='none' style="height: 380px; width: 740px; border:none;"></iframe>
+       <br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+      <script>
+      window.onload = function(){
+        document.getElementById('chattable').contentWindow.postMessage(`
+          @font-face {
+            font-family: "Mono";
+            src: url('https://xobyte.neocities.org/files/fonts/AnonymousPro-Regular.ttf');
+          }
+          @font-face {
+            font-family: "MonoBold";
+            src: url('https://xobyte.neocities.org/files/fonts/AnonymousPro-Bold.ttf');
+          }
+          @font-face {
+            font-family: "MonoBoldItalic";
+            src: url('https://xobyte.neocities.org/files/fonts/AnonymousPro-BoldItalic.ttf');
+          }
+          @font-face {
+            font-family: "MonoItalic";
+            src: url('https://xobyte.neocities.org/files/fonts/AnonymousPro-Italic.ttf');
+          }
+          .allMessages {
+            display: inline-block;
+            background: #F0F0A3;
+            border: 1px solid rgb(208, 208, 191);
+            font-family: Mono, monospace;
+            font-size: 10pt;
+            border-radius: 0 3px 3px 3px;
+            margin: 5px;
+            line-height: 12pt;
+            position: relative;
+            color: #111;
+            width: auto;
+            padding: 2px;
+          }
+          br {
+            height: 6pt;
+          }
+          .allMessages:hover:after {
+            content: ' ';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            border-radius: inherit;
+            background-color: rgba(0, 0, 0, 0.05);
+            pointer-events: none;
+          }
+          .sent {
+
+
+          }
+          .recieved {
+            
+          }
+          #background {
+            background-color: #EEB;
+          }
+          .msgBody {
+            cursor: text;
+          }
+          #input {
+            color: #333;
+            background-color: #F0F0A3;
+            bobrder: none;
+            font-family: MonoItalic, monospace;
+            font-size: 10pt;
+            padding: 5px;
+            width: calc(100% - 10px);
+            border-radius: 0;
+            margin: 0;
+            border-top: solid 1px #AA7;
+          }
+          #input::placeholder {
+            font-family: MonoItalic, monospace;
+          }
+          #input:focus {
+            outline: dotted 1px #000;
+          }
+          a {
+            font-family: inherit;
+          }
+          #timestamp {
+            color: #555;
+            font-size: 10pt;
+          }
+          .senderInfo {
+            
+            font-family: MonoItalic;
+          }
+          .owner, .mod {
+            font-family: MonoBoldItalic;
+            color: #00FFFF;
+          }
+          .owner:before, .mod:before {
+            content: "";
+          }
+          .senderInfo:after {
+            content: " wrote,";
+            font-family: MonoItalic;
+            opacity: 0.75;
+            color: #111;
+          }
+          #top_banner {
+            display: none;
+          }
+          #settings {
+            filter: invert(50%);
+            opacity: 0.75;
+          }
+          #settings:hover {
+            filter: invert(10%);
+          }
+          #textInput {
+            background-color: #EAE9D1;
+          }
+          .reply {
+            font-family: MonoItalic;
+          }
+        `, "*");
+        
+      }
+    </script>
+      </div>
+      
+    </div>
+  </div>
+    
+
+    
+      </div>
+      
+      
+      
+
+      
+    </div>  
+    
+    
+  
+
+  </body>
+</html>

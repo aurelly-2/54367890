@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to my angel</title>
+    <link href="style.css" rel="stylesheet" type="text/css" media="all">
+    
+    
+    <style>
+    html {
+    background-image: url(logbg.png);
+background-size: cover;
+    }
+   
+
+    </style>
+
+  </head>
+<body>
+
+  <div class=wrapper>
+    
+    
+  <div class=main>
+
+    <div class="header">
+    <h1>juniper and felix adventures part 2</h1>
+    </div> 
+    
+       <div class="lettermain"> 
+        <h1>hello helloooo</h1>
+        <p>
+          <img src="fawcett.png" width="200"><br>
+          happy three months.... and what a three months it has been!! you are kind of the sweetest boy ever...<br><br>
+          </p>
+          <h2>compilation of all of the jrawings</h2>
+          <p>my friend did this one<br>
+          <img src="juniper1.jpg" width="100"><br>
+          <br>by me...<br>
+          <img src="juniper2.jpg" width="200"> <img src="juniper5.jpg" width="150"><br>
+          and the photos they are based on :) <br>
+          <img src="juniper3.jpg" width="150"> <img src="juniper4.jpg" width="150"><br><br>
+          <br> us as pumpkins
+          <img src="pumpkins.jpg" width="200">
+        
+        </p>
+          <h2>all the shows we have been to thus far</h2>
+            <p><b>1. the ominous our town of doom and despair</b><br>
+              gulp... enough said... however i must respect alex's lacan grind<br><br>
+              <b>2. the whole shebang</b><br>
+              Still not sure what they were going for here...<br>
+              <img src="shebang.jpg" width="150"> <img src="shebang2.jpg" width="150"><br>
+              <b>3. orestes</b><br>
+              i mean... at least its not the whole shebang!<br>
+              <b>4. matthew chipman's Boy</b><br>
+              man im running out of things to say. we should go see a show that's good.<br>
+              <b>5. baretroupe of throupleuationships and the hannah rosenquist of joy and delight</b></p>
+            <h2>other adventures!!!</h2><p>
+            piedmont avenue pumpkin patch<br>
+            <img src="piedmont.jpg" width="150"> <img src="piedmont2.png" width="150"><br><br>
+            halloween<br>
+            <img src="hween.jpg" width="200"><br>
+            in a way its kind of <br>
+            <img src="lol.png" width="100"><br><br>
+            and also over the garden wall miasma style :> <br>
+            <img src="otgw.jpg" width="150"><img src="otgw2.jpg" width="150"><br>
+            solano ave<br>
+            underrated excursion tbh<br>
+            <img src="solano1.jpg" width="150"> <img src="solano2.jpg" width="150"> <img src="solano3.jpg" width="150"><br>
+              mag(depop)lena bay<br>
+              <img src="depop.jpg" width="150"> <img src="depop2.jpg" width="150"><br><br>
+            tea and tokyo fish market!! this excursion was quite enjoyable. and matcha bowl...<br>
+              <img src="tea1.jpg" width="150"> <img src="tea2.jpg" width="200"> <img src="tea3.jpg" width="150"></p>
+
+
+        
+       </div>
+  <div class="nav">
+    <h2>navigation</h2>
+  
+  
+
+    
+  </div>
+
+ 
+
+    
+    
+    </div>
+ 
+        <div id="app" style="height: 200vh; width: 200vw; position:relative ; pointer-events: none; z-index: 100">
+      <!-- Webamp will render as a child of this div -->
+    </div>
+    <script type="module" id="webamp">
+      import Webamp from "https://unpkg.com/webamp@^2";
+      const webamp = new Webamp({
+        initialSkin: {
+          url: "lainamp.wsz",
+        },
+        windowLayout: {
+          main: {
+            position: { top: 0, left: 0 },
+            shadeMode: true,
+            closed: false,
+          },
+          equalizer: {
+            position: { top: 230, left: 0 },
+            shadeMode: true,
+            closed: false,
+          },
+          playlist: {
+            position: { top: 28, left: 0 },
+            shadeMode: false,
+            size: { extraHeight: 3, extraWidth: 11 },
+            closed: false,
+          },
+        },
+        enableDoubleSizeMode: true,
+        initialTracks: [
+          {
+            metaData: {
+              artist: "ethel cain",
+              title: "willoughby's theme",
+            },
+            // NOTE: Your audio file must be served from the same domain as your HTML
+            // file, or served with permissive CORS HTTP headers:
+            // https://docs.webamp.org/docs/guides/cors
+            url: "/p/willoughby.mp3",
+            duration: 266.44,
+          },
+          {
+            metaData: {
+              title: "drop dead",
+              artist: "olivia rodrigo",
+            },
+            // NOTE: Your audio file must be served from the same domain as your HTML
+            // file, or served with permissive CORS HTTP headers:
+            // https://docs.webamp.org/docs/guides/cors
+            url: "/p/dropdead.mp3",
+            duration: 207.612245,
+          },
+          {
+            metaData: {
+              title: "london song",
+              artist: "ninajirachi",
+            },
+            // NOTE: Your audio file must be served from the same domain as your HTML
+            // file, or served with permissive CORS HTTP headers:
+            // https://docs.webamp.org/docs/guides/cors
+            url: "londonsong.mp3",
+            duration: 190.093061,
+          },
+        ],
+
+      });
+
+      // Returns a promise indicating when it's done loading.
+      webamp.renderInto(document.getElementById("app"));
+    </script>
+    </div>
+ 
+  </div>
+       
+  </body>
+</html>

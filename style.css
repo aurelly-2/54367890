@@ -1,0 +1,242 @@
+
+body {
+    font-family: serif;
+    font-style: normal;
+    font-weight: 400;
+    padding: 3px;
+    margin: 0;
+    color: #3c2e29;
+  }
+  
+.lettermain {
+    height: 340px;
+    width: 690px;
+    border-width:3px;
+    border-style:double;
+    border-color:#3c2e29;
+    margin: 5px 3px 3px 3px ;
+    overflow: scroll;
+}
+  .img{
+    width: 400px; 
+    height: auto;
+  }
+  
+  .frame2 {
+    border: 10px solid;
+    border-image: url(log/img/frame2.png) 50;    
+ background-clip: border-box;
+ display:inline-block;
+
+    }  
+ 
+ .frame4 {
+    border: 10px solid;
+    border-image: url(log/img/frame4full.png) 30 round;
+    background-clip: border-box;
+ display:inline-block; }
+ 
+ .caption {
+  font-size:80%;
+  font-style: italic;
+  }
+  
+  .wrapper {
+    background: none;
+    top: 0;
+    margin: 0;
+    width: 850px;
+    }
+  
+   .floater {
+    position:absolute;
+    }
+    
+  .nav, .box {
+    display: inline-block;
+    position: absolute;
+    
+    }
+    
+ .main {
+  border-width: 8px;
+  border-style: solid;
+  border-image: url("ivorylace.png") 10 round;
+  background-clip: padding-box;
+  overflow: hidden;
+  padding: 10px;
+  width: 700px;
+  height: 420px;
+  background-color: rgb(251, 245, 235);
+  top: 51%;
+  left: 41%;
+  margin-left: -300px;
+  margin-top: -210px;
+  position: absolute;
+  z-index:50;
+ }
+  
+  
+  .aurelly {
+    color: #e4a8ca;
+    display: inline-block;
+    }
+  
+ .pfp {
+  border-width: 2px;
+  border-style: dashed;
+  background-clip: padding-box;
+   }
+   
+ .header {
+    border-width:3px;
+    border-style:double;
+    border-color:#3c2e29;
+    width: 690px;
+    height: 60px;
+   
+   }
+   
+   h1 {
+    font-size: 2em;
+    padding: 5px;
+   }
+   
+   h2 {
+    font-size: 1.5em;
+    padding: 5px;
+   }
+   
+   h3 {
+    font-size: 1.25em;
+    padding: 5px;
+   }
+   
+   p {
+     padding: 2px 5px 2px 5px
+     }
+   
+  #webamp {
+    zoom: 0.7;
+    pointer-events: all;
+  }
+  .box {
+    border-width:2px;
+    border-style:groove;
+    padding:10px;
+    overflow:auto;
+    margin: 2px 2px 2px 2px;
+    background-color:#ffffff
+    }
+    
+  .nav {
+    border-width:3px;
+    border-style: none;
+    border-color:#3c2e29;
+    padding:10px;
+    overflow:auto;
+    width: 80px;
+    margin: 2px 2px 2px 5px;
+    height: 300px;
+  
+    }
+    
+  .caption {
+    font-size:80%;
+    font-style: italic;
+    }
+    
+   .button1 {
+     width: 80px; margin: 4px 2px;
+    }
+    
+   .return {
+    width:550px;
+    height:auto;
+    background-color: #fbf3eb;
+    color: #3c2e29;
+    border-width:1px;
+    border-color: #3c2e29;
+    border-style:dashed;
+    position: fixed;
+    display:block;
+     }
+     
+    .blink {
+      color: #fbf3eb
+      }
+
+
+  a:link, a:visited {
+    background-color: #fbf3eb;
+    color: #3c2e29;
+  
+  }
+    
+  #demoparagraph {
+  -ms-column-count: 2;
+  -moz-column-count: 2;
+  -webkit-column-count: 2;
+  column-count: 2;
+  -ms-column-gap: 30px;
+  -moz-column-gap: 30px;
+  -webkit-column-gap: 30px;
+  column-gap: 30px;
+  -ms-column-rule: 1px none;
+  -moz-column-rule: 1px none;
+  -webkit-column-rule: 1px none;
+  
+  column-rule: 1px none;
+  }
+  
+
+* {
+ 
+  font-family:  Garamond, serif;
+  font-size: 11px;
+}
+
+u {
+  text-decoration: none;
+  border-bottom: 1px solid #222222;
+}
+
+button {
+  background: #3c2e29;
+  padding: 3px 9px;
+  border: none;
+  margin: 2px 2px 2px 2px;
+  z-index: 150;
+  
+  box-shadow:
+    -0.5px -0.5px 0 0.5px #f6ecdf,
+    0 0 0 1px #808080,
+    -0.5px -0.5px 0 1.5px #ffffff,
+    0 0 0 2px #0a0a0a;
+}
+
+button:active {
+  box-shadow:
+    -0.5px -0.5px 0 0.5px #808080,
+    0 0 0 1px #f6ecdf,
+    -0.5px -0.5px 0 1.5px #0a0a0a,
+    0 0 0 2px #ffffff;
+}
+
+button:disabled {
+  color: #9a9a9a;
+  text-shadow: 1px 1px 0 #eeeeee;
+}
+
+fieldset {
+  border: none;
+}
+
+fieldset > * {
+  margin: 0 6px 8px 0;
+}
+
+fieldset > *:last-child {
+  margin: 0;
+}
+

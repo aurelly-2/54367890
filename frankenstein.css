@@ -1,0 +1,124 @@
+/* CSS is how you can add style to your website, such as colors, fonts, and positioning of your
+   HTML content. To learn how to do something, just try searching Google for questions like
+   "how to change link color." */
+
+body {
+  font-size: 0.875em;
+  font-family: monospace;
+  padding: 3px;
+  margin: 0;
+}
+
+:root{
+  --lace: var(--black); /* change pink to the color you want */ 
+  /* options are: pink, black, blue, yellow, purple */
+  --pink: url("https://files.catbox.moe/bsr34l.png");
+  --black: url("https://files.catbox.moe/stv815.png");
+  --blue: url("https://files.catbox.moe/pweyk3.png");
+  --yellow: url("https://files.catbox.moe/r3ub8h.png");
+  --purple: url("https://files.catbox.moe/acs8xi.png");
+        }
+
+::-webkit-scrollbar{
+  display:block;
+  
+  }
+  
+.wrapper {
+  background: none;
+  top: 0;
+  margin: 0;
+  width: 850px;
+  }
+
+.header {
+  border-width:10px;
+  border-style:solid;
+  border-image: var(--lace) 8 fill round;
+  margin-top:15px;
+  height:auto;
+  margin: 5px;
+  padding: 3px;
+  }
+  
+.main, .intbox, .nav, .rightbar, .floater, .box {
+  display: inline-block;
+  position: absolute;
+  
+  }
+  
+.main {
+  border-width:2px;
+  border-style:dashed;
+  padding:10px;
+  overflow:hidden;
+  width: 400px;
+  height: 420px;
+  background-color:#ffffff;
+  margin: 2px 0px 0px 154px;
+
+  }
+  
+.intbox {
+  border-width:10px;
+  border-style:solid;
+  border-image: var(--lace) 8 fill round; 
+  padding:10px;
+  overflow:scroll;
+  width: 400px;
+  height: 420px;
+  background-color:#ffffff;
+  margin:100px 0px 0px 400px;
+  
+  }
+  
+.nav {
+  
+  border-width:10px;
+  border-style:solid;
+  border-image: var(--lace) 8 fill round; 
+  padding:10px;
+  overflow:auto;
+  width: 100px;
+  margin: 2px 2px 2px 5px;
+  height: 410px;
+
+  }
+  
+.box {
+  border-width:2px;
+  border-style:dashed;
+  padding:10px;
+  overflow:auto;
+  margin: 2px 2px 2px 2px;
+  background-color:#ffffff
+  }
+  
+.bloo {
+border-width:9px;
+border-style:solid;
+border-image: url("https://cdn.discordapp.com/attachments/904308736712138793/995929957790388284/image_copy.png") 7 fill round;
+}
+
+.caption {
+  font-size:80%;
+  font-style: italic;
+  }
+
+ 
+.rotate img {
+transition: transform .5s;
+display: inline-block
+}
+ 
+.rotate:hover img {
+transform: scale(1.25) rotate(10deg);
+transform-origin: 50% 50%;
+backdrop-filter: blur(.5px);
+filter: blur(.5px);
+ 
+}
+
+
+  
+  
